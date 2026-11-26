@@ -13,8 +13,23 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
-        erb(:'todos/index')
+    get'/todos' do
+      @todos = db.execute('SELECT * FROM todos')
+      ap @todos
+      erb(:'todos/index')
     end
+
+    get'/todos/new' do
+      erb(:'todos/new')
+    end
+
+    post'/todos' do
+      todo_name = params["todo_name"]
+      todo_desc = params["todo_description"]
+      db.execute('INSERT INTO todos (name, description) VALUES (?,?)',
+      [todo_name, todo_desc])
+      redirect("/todos")
+    end
+      
 
 end
