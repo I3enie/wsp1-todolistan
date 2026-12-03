@@ -6,6 +6,9 @@
 <%= todo["name"] %>
 
 </li>
+<form action="/todos/<%=todo["id"]%>/delete" method="post">
+    <input type="submit" value="Ta bort">
+</form>
 <%= todo["description"]%>
 
 
